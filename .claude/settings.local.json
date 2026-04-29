@@ -1,0 +1,24 @@
+{
+  "permissions": {
+    "allow": [
+      "Skill(update-config)",
+      "Skill(update-config:*)",
+      "Skill(illustration-generator)",
+      "Bash(python .claude/illustration_generator.py \"这是一篇测试文章。春天来了，万物复苏，花朵绽放，小鸟在枝头歌唱。温暖的阳光洒在大地上，人们开始走出家门，享受美好的春日时光。\")",
+      "Bash(claude skill:*)"
+    ]
+  },
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Skill(illustration-generator)",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python .claude/illustration_generator.py \"$article_content\""
+          }
+        ]
+      }
+    ]
+  }
+}
